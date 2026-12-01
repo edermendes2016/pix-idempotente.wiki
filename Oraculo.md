@@ -17,7 +17,7 @@ Ele lê a trilha de auditoria como um *outbox transacional* (cursor, alertas e r
 
 Ações reversíveis (limitar velocidade) ele aplica sozinho, com prazo de validade. Ações destrutivas (bloquear conta) ficam `PENDING_APPROVAL` até alguém clicar em "Aprovar bloqueio", e essa decisão também entra na trilha de auditoria.
 
-![Oráculo](docs/img/oraculo.png)
+![Oráculo](https://raw.githubusercontent.com/edermendes2016/pix-idempotente/master/docs/img/oraculo.png)
 
 As regras são funções puras com testes unitários ([`backend/app/oracle/rules.py`](backend/app/oracle/rules.py)). Próximo passo opcional: um LLM que lê os alertas e escreve um resumo para o analista, **sem** poder executar ações.
 
